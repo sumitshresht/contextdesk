@@ -1,0 +1,25 @@
+# Node / Electron
+node_modules
+dist
+out
+*.log
+
+# React build
+contextdesk-desktop/ui/build
+
+# Electron builder cache
+*.AppImage
+*.deb
+
+# Java / Spring Boot
+target
+*.jar
+
+# OS crap
+.DS_Store
+Thumbs.db
+
+# IDE
+.idea
+.vscode
+*.iml

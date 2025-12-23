@@ -1,0 +1,51 @@
+{
+  "name": "contextdesk-desktop",
+  "version": "1.0.0",
+  "description": "ContextDesk — AI-driven productivity assistant for developers",
+  "main": "main.js",
+  "homepage": "https://github.com/sumitshresht/contextdesk",
+  
+  "scripts": {
+    "start": "concurrently \"npm run react\" \"npm run electron\"",
+    "react": "cd ui && npm start",
+    "electron": "wait-on http://localhost:3000 && electron .",
+    "dist": "electron-builder"
+  },
+  "keywords": [],
+  "author": {
+    "name": "Sumit Shresht",
+    "email": "shreshtsumit@gmail.com"
+  },
+  "license": "ISC",
+  "devDependencies": {
+    "electron": "^39.2.7",
+    "electron-builder": "^26.0.12"
+  },
+  "dependencies": {
+    "concurrently": "^9.2.1",
+    "wait-on": "^9.0.3"
+  },
+  "build": {
+  "appId": "com.contextdesk.app",
+  "productName": "ContextDesk",
+  "extraResources": [
+  {
+    "from": "ui/build",
+    "to": "ui/build"
+  },
+  {
+    "from": "backend/contextdesk-backend.jar",
+    "to": "backend/contextdesk-backend.jar"
+  }
+],
+  "linux": {
+    "target": [
+      "AppImage",
+      "deb"
+    ],
+    "category": "Productivity",
+    "icon": "assets/icon.png"
+  }
+}
+
+}
